@@ -1,40 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from '../lib/fx.js'
 
-// What Haris is probably doing right now, by the clock in Karachi.
-const STATUS = [
-  [0, 7, 'offline, most likely asleep'],
-  [7, 9, 'coffee and the inbox'],
-  [9, 13, 'probably teaching or building'],
-  [13, 14, 'lunch, briefly'],
-  [14, 19, 'deep in an AI system'],
-  [19, 23, 'writing the next session’s exercises'],
-  [23, 24, 'winding down with a film'],
-]
-
-function karachiNow() {
-  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date())
-  const hour = Number(parts.find((p) => p.type === 'hour').value) % 24
-  const minute = parts.find((p) => p.type === 'minute').value
-  const status = STATUS.find(([from, to]) => hour >= from && hour < to)[2]
-  return { time: `${String(hour).padStart(2, '0')}:${minute}`, status, awake: hour >= 7 && hour < 23 }
-}
-
-export function LiveClock({ className = '' }) {
-  const [now, setNow] = useState(karachiNow)
-  useEffect(() => {
-    const timer = setInterval(() => setNow(karachiNow()), 20000)
-    return () => clearInterval(timer)
-  }, [])
-  return (
-    <p className={`live-clock ${className}`}>
-      <span className={`live-dot${now.awake ? '' : ' is-asleep'}`} aria-hidden="true" />
-      <span>Karachi {now.time}</span>
-      <span className="live-status">· {now.status}</span>
-    </p>
-  )
-}
-
 export function KeywordBand({ words }) {
   const row = words.map((w) => <li key={w}>{w}</li>)
   return (

@@ -3,7 +3,6 @@ import { engagement, person, credits } from '../data/chapters.js'
 import { enquiryMail } from '../config.js'
 import { sendDetails, useVisitor } from '../lib/visitor.jsx'
 import { gsap, prefersReducedMotion, useMotion } from '../lib/motion.js'
-import { LiveClock } from '../components/Alive.jsx'
 
 const photoCredits = 'Portrait and words: Haris Aamir.'
 
@@ -38,7 +37,6 @@ export function Engagement() {
           </button>
         </div>
         <a className="contact-email serif" href={enquiryMail()}>{person.email}</a>
-        <LiveClock className="contact-clock" />
       </div>
 
       <div className="credits" aria-label="Credits">

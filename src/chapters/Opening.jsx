@@ -4,7 +4,6 @@ import { enquiryMail } from '../config.js'
 import { gsap, ScrollTrigger, prefersReducedMotion, scrollToChapter, useMotion } from '../lib/motion.js'
 import { dither, loadImage } from '../lib/fx.js'
 import { BadgeIcon } from '../components/fx.jsx'
-import { LiveClock } from '../components/Alive.jsx'
 
 export function Opening() {
   const ref = useRef(null)
@@ -97,7 +96,6 @@ export function Opening() {
       </div>
 
       <div className="hero-copy shell">
-        <LiveClock className="hero-reveal" />
         <p className="hero-kicker mono hero-reveal">{opening.kicker}</p>
         <h1 className="hero-name serif hero-reveal" id="hero-name">
           {person.name}

@@ -119,7 +119,7 @@ export function Assistant() {
           <div>
             <p id="desk-title" className="serif">Penny <span className="desk-sub">· Haris’s assistant</span></p>
             <p className="mono desk-status">
-              {pass ? `CLEARED · ${pass.name.toUpperCase()}` : `SCRIPTED, NOT AI · ${remaining} QUESTION${remaining === 1 ? '' : 'S'} LEFT`}
+              {pass ? `CLEARED · ${pass.name.toUpperCase()}` : `${remaining} QUESTION${remaining === 1 ? '' : 'S'} LEFT`}
             </p>
           </div>
           <button className="desk-btn" onClick={reset} tabIndex={open ? 0 : -1}>Reset</button>
